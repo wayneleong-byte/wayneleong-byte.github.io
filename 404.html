@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>注音工坊 · 回到紙張</title>
+<style>
+  :root{
+    --ink-950:#06121a; --ink-800:#12313d; --jade:#6fd3c0; --cinnabar:#e8452f;
+    --cinnabar-hi:#ff7358; --cinnabar-lo:#b8321f; --tx:#f4efe4; --tx-lo:#6b8592;
+    --ui:"PingFang TC","PingFang SC","Microsoft JhengHei","Noto Sans CJK TC",system-ui,sans-serif;
+    --display:"Songti TC","Songti SC","Noto Serif CJK TC",Georgia,serif;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;display:grid;place-items:center;font-family:var(--ui);color:var(--tx);
+    background:
+      radial-gradient(900px 620px at 12% -8%, rgba(46,139,255,.20), transparent 62%),
+      radial-gradient(760px 540px at 92% 4%, rgba(232,69,47,.17), transparent 60%),
+      radial-gradient(1000px 700px at 78% 104%, rgba(23,184,122,.15), transparent 64%),
+      linear-gradient(168deg,#0a1c25 0%,#06121a 44%,#0b1a2c 78%,#07131a 100%);
+  }
+  .card{
+    width:min(430px,calc(100% - 40px));padding:34px 30px 28px;text-align:center;
+    border:1px solid rgba(111,211,192,.22);border-radius:18px;
+    background:linear-gradient(180deg,rgba(18,49,61,.72),rgba(8,22,30,.66));
+    box-shadow:0 30px 70px -34px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.05);
+    animation:rise .5s cubic-bezier(.22,.68,.32,1) both;
+  }
+  @keyframes rise{from{opacity:0;transform:translateY(16px)}}
+  .seal{
+    width:56px;height:56px;margin:0 auto 16px;display:grid;place-items:center;border-radius:12px;
+    font-family:var(--display);font-size:27px;font-weight:700;color:#fff;
+    background:linear-gradient(145deg,var(--cinnabar-hi),var(--cinnabar) 46%,var(--cinnabar-lo));
+    box-shadow:0 0 0 1px rgba(255,115,88,.4),0 10px 26px -8px rgba(232,69,47,.85);
+  }
+  h1{margin:0 0 8px;font-family:var(--display);font-size:21px;letter-spacing:.08em}
+  p{margin:0 0 20px;font-size:13px;line-height:1.8;color:var(--tx-lo)}
+  code{font-family:var(--mono);font-size:11.5px;color:var(--jade);word-break:break-all}
+  a.btn{
+    display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 20px;border-radius:10px;
+    color:#fff;text-decoration:none;font-size:13.5px;font-weight:600;
+    background:linear-gradient(140deg,var(--cinnabar-hi),var(--cinnabar) 52%,var(--cinnabar-lo));
+    box-shadow:0 8px 22px -8px rgba(232,69,47,.9);transition:transform .15s,box-shadow .15s;
+  }
+  a.btn:hover{transform:translateY(-1px);box-shadow:0 12px 28px -8px rgba(232,69,47,1)}
+  .count{margin-top:14px;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--tx-lo)}
+</style>
+</head>
+<body>
+  <main class="card">
+    <div class="seal">注</div>
+    <h1>這頁不在紙上</h1>
+    <p>你要的路徑 <code id="path"></code> 不存在。<br>正在帶你回到注音工坊的紙張。</p>
+    <a class="btn" id="go" href="#">回到注音工坊</a>
+    <div class="count" id="count">REDIRECT IN 2s</div>
+  </main>
+<script>
+  (function () {
+    var target = '/pinyin-studio/';
+    document.getElementById('path').textContent = location.pathname;
+    var go = document.getElementById('go');
+    go.href = target;
+    var n = 2;
+    var el = document.getElementById('count');
+    var t = setInterval(function () {
+      n -= 1;
+      if (n <= 0) { clearInterval(t); location.replace(target); }
+      else el.textContent = 'REDIRECT IN ' + n + 's';
+    }, 1000);
+  })();
+</script>
+</body>
+</html>

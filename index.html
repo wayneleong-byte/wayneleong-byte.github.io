@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="refresh" content="0;url=/pinyin-studio/">
+<title>注音工坊 · Pinyin Studio</title>
+<style>
+  html,body{height:100%}
+  body{
+    margin:0;display:grid;place-items:center;font-family:"PingFang TC","PingFang SC","Microsoft JhengHei","Noto Sans CJK TC",system-ui,sans-serif;
+    color:#f4efe4;
+    background:
+      radial-gradient(900px 620px at 12% -8%, rgba(46,139,255,.20), transparent 62%),
+      radial-gradient(760px 540px at 92% 4%, rgba(232,69,47,.17), transparent 60%),
+      radial-gradient(1000px 700px at 78% 104%, rgba(23,184,122,.15), transparent 64%),
+      linear-gradient(168deg,#0a1c25 0%,#06121a 44%,#0b1a2c 78%,#07131a 100%);
+  }
+  .card{
+    width:min(400px,calc(100% - 40px));padding:32px 28px;text-align:center;
+    border:1px solid rgba(111,211,192,.22);border-radius:18px;
+    background:linear-gradient(180deg,rgba(18,49,61,.72),rgba(8,22,30,.66));
+    box-shadow:0 30px 70px -34px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.05);
+  }
+  .seal{
+    width:54px;height:54px;margin:0 auto 14px;display:grid;place-items:center;border-radius:12px;
+    font-family:"Songti TC","Songti SC","Noto Serif CJK TC",Georgia,serif;font-size:26px;font-weight:700;color:#fff;
+    background:linear-gradient(145deg,#ff7358,#e8452f 46%,#b8321f);
+    box-shadow:0 0 0 1px rgba(255,115,88,.4),0 10px 26px -8px rgba(232,69,47,.85);
+  }
+  h1{margin:0 0 6px;font-family:"Songti TC","Songti SC","Noto Serif CJK TC",Georgia,serif;font-size:20px;letter-spacing:.08em}
+  p{margin:0 0 18px;font-size:12.5px;line-height:1.8;color:#6b8592}
+  a{
+    display:inline-flex;align-items:center;height:38px;padding:0 20px;border-radius:10px;
+    color:#fff;text-decoration:none;font-size:13.5px;font-weight:600;
+    background:linear-gradient(140deg,#ff7358,#e8452f 52%,#b8321f);
+    box-shadow:0 8px 22px -8px rgba(232,69,47,.9);
+  }
+</style>
+</head>
+<body>
+  <main class="card">
+    <div class="seal">注</div>
+    <h1>注音工坊</h1>
+    <p>正在前往 Pinyin Studio……<br>若沒有自動跳轉，請點下方按鈕。</p>
+    <a href="/pinyin-studio/">開啟注音工坊</a>
+  </main>
+<script>location.replace('/pinyin-studio/');</script>
+</body>
+</html>
